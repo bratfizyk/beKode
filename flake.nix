@@ -29,17 +29,15 @@
       perSystem =
         { pkgs, system, ... }:
         let
-          nixvim' = nixvim.legacyPackages.${system};
           nixvimLib = nixvim.lib.${system};
           nixvimModule = {
             inherit pkgs;
             module = import ./config { inherit pkgs; };
           };
-          beKode = nixvim'.makeNixvimWithModule nixvimModule;
+          beKode = nixvim.legacyPackages.${system}.makeNixvimWithModule nixvimModule;
         in
         {
           checks = {
-            # Run `nix flake check .` to verify that your config is not broken
             default = nixvimLib.check.mkTestDerivationFromNixvimModule nixvimModule;
           };
 
